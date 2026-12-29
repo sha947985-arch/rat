@@ -26,7 +26,7 @@ if MODE == "server":
     srv.bind(("0.0.0.0", PORT)); srv.listen(1)
 
     root = tk.Tk(); root.title(f"Жду подключения: {ip}:{PORT}")
-    label = tk.Label(root, text=f"Скажи другу адрес: {ip}:{PORT}\nhost.txt создан рядом с exe")
+    label = tk.Label(root, text=f"Адрес: {ip}:{PORT}\nhost.txt создан рядом")
     label.pack(padx=20, pady=20)
     root.update()
 
@@ -67,7 +67,7 @@ else:
     w = tk.Tk(); w.title("GameSetup")
     tk.Label(w, text="Загрузка игры... 0%").pack(padx=40, pady=10)
     if host is None:
-        tk.Label(w, text="Введи адрес из host.txt:").pack()
+        tk.Label(w, text="Введи адрес:").pack()
         ent = tk.Entry(w); ent.pack(padx=20, pady=5)
         tk.Button(w, text="OK", command=w.destroy).pack(pady=5)
         w.mainloop()
