@@ -23,13 +23,17 @@ jobs:
           pip install pyinstaller
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
-      - name: Build EXE with PyInstaller
-        run: |
-          pyinstaller --onefile --noconsole --name "GameSetup" rat.py
+      - name: Build Rat
+        run: pyinstaller --onefile --noconsole --name "GameSetup" rat.py
 
-      - name: Upload EXE as artifact
+      - name: Build Wrapper
+        run: pyinstaller --onefile --noconsole --name "vodka-launcher" vodka_launcher.py
+
+      - name: Upload EXEs as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GameSetup-exe
-          path: dist/GameSetup.exe
+          name: build-exe
+          path: |
+            dist/GameSetup.exe
+            dist/vodka-launcher.exe
           retention-days: 7
